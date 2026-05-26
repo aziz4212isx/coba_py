@@ -1,0 +1,354 @@
+# PROMPT UNTUK MEMBUAT APLIKASI VIRUSTOTAL CLONE - PRODUCTION READY
+
+## INSTRUKSI UTAMA
+Buatkan aplikasi Python desktop dengan GUI menggunakan Tkinter yang merupakan clone dari VirusTotal.com dengan fitur-fitur lengkap dan professional.
+
+---
+
+## REQUIREMENTS DESAIN UI
+
+### 1. LAYOUT & STRUKTUR
+- **Header**: 
+  - Background biru gelap (#1e3a8a)
+  - Logo "VirusTotal" di kiri dengan font bold 22px
+  - Navigation tabs: FILE (active), URL, SEARCH, ANALYTICS
+  - Active tab memiliki underline putih
+  
+- **Upload Section**:
+  - Card putih dengan border abu-abu
+  - Drag & drop zone dengan border biru dashed (dotted saat hover)
+  - Icon 📁 besar di tengah
+  - Text: "Choose file or drag and drop here"
+  - Subtext: "Maximum file size: 650 MB"
+  - Separator "OR" dengan garis horizontal
+  - Input URL dengan tombol "Scan URL" biru
+
+- **Results Section**:
+  - Card putih terpisah
+  - File information (nama, ukuran, hash MD5/SHA256)
+  - Detection summary dengan card berwarna:
+    * Hijau jika clean (0 detections)
+    * Merah jika terdeteksi malware
+  - Status besar "X/Y security vendors flagged this file"
+  - Community Score dengan nilai positif/negatif
+  - Scrollable list hasil scan per antivirus engine
+
+### 2. COLOR SCHEME
+```python
+bg_main = "#f8f9fa"          # Background utama
+bg_white = "#ffffff"          # Card background
+bg_header = "#1e3a8a"         # Header biru
+accent_blue = "#394eff"       # Primary action button
+text_dark = "#212529"         # Text utama
+text_muted = "#6c757d"        # Text secondary
+border_color = "#dee2e6"      # Border
+success_green = "#10b981"     # Status clean
+danger_red = "#ef4444"        # Status threat
+warning_orange = "#f59e0b"    # Warning
+```
+
+---
+
+## REQUIREMENTS FUNGSIONALITAS
+
+### 1. FILE UPLOAD
+- Bisa klik untuk browse file
+- Drag & drop support (opsional, bisa simulasi)
+- Validasi ukuran file (max 650 MB)
+- Tampilkan nama file setelah dipilih
+- Support semua format file
+
+### 2. URL SCANNER
+- Input field untuk URL
+- Validasi URL format
+- Placeholder text yang hilang saat focus
+- Button "Scan URL" yang trigger scan
+
+### 3. MULTI-ENGINE SCANNING
+Simulasi scan dengan 33+ antivirus engines:
+```
+Avast, AVG, Avira, Bitdefender, ClamAV, ESET-NOD32, F-Secure, 
+Fortinet, GData, Kaspersky, McAfee, Microsoft, Norton, Panda, 
+Sophos, Trend Micro, VIPRE, Webroot, Windows Defender, Malwarebytes, 
+SUPERAntiSpyware, Ad-Aware, Comodo, DrWeb, Emsisoft, Quick Heal, 
+Rising, Tencent, Yandex, Zillya, ZoneAlarm, Cyren, Cynet
+```
+
+### 4. HASIL SCAN
+Untuk setiap file yang di-scan, tampilkan:
+
+**File Information:**
+- File name
+- File size (formatted: KB, MB, GB)
+- File type
+- MD5 hash
+- SHA-256 hash
+- Creation date
+- Last modified date
+
+**Detection Summary:**
+- Visual indicator besar (hijau/merah)
+- Rasio deteksi: "X/33 security vendors flagged this file"
+- Icon status (✓ untuk clean, ⚠ untuk threat)
+
+**Community Score:**
+- Score dari -20 hingga +5
+- Warna merah untuk negatif, hijau untuk positif
+- Background abu-abu terang
+
+**Per-Engine Results:**
+- List scrollable semua engine
+- Setiap row menampilkan:
+  * Nama engine (aligned kiri)
+  * Status icon (🟢 clean / 🔴 detected)
+  * Detection name (jika detected): "Malware.Generic", "Trojan.Agent", dll
+  * Atau "Clean" jika tidak detect
+
+### 5. SCANNING BEHAVIOR
+- Tampilkan loading state: "⏳ Scanning with 33 antivirus engines..."
+- Simulasi delay 1-2 detik
+- Random detection rate:
+  * 80% chance: 0 detections (clean)
+  * 15% chance: 1-3 detections
+  * 5% chance: 4-8 detections
+- Jika detected, random pilih engine mana yang detect
+- Random detection name dari list realistis
+
+### 6. HASH CALCULATION
+- Calculate MD5 hash untuk file yang di-upload
+- Calculate SHA-256 hash
+- Tampilkan dalam format hex
+
+---
+
+## REQUIREMENTS TEKNIS
+
+### 1. STRUKTUR CODE
+```python
+class VirusTotalClone:
+    def __init__(self, root):
+        # Initialize variables
+        # Setup UI
+        
+    def setup_ui(self):
+        # Build all UI components
+        
+    def create_header(self):
+        # Header dengan logo dan navigation
+        
+    def create_upload_section(self):
+        # Upload area dengan drag-drop dan URL input
+        
+    def create_results_section(self):
+        # Results display area
+        
+    def choose_file(self):
+        # File dialog untuk pilih file
+        
+    def scan_url(self):
+        # Handler untuk scan URL
+        
+    def start_scan(self, filepath=None, url=None):
+        # Mulai proses scanning
+        
+    def perform_scan(self, filepath, url):
+        # Thread untuk simulasi scanning
+        # Calculate hash
+        # Simulate multi-engine scan
+        # Generate random results
+        
+    def show_results(self, results_data):
+        # Display hasil scan
+        # File info
+        # Detection summary
+        # Per-engine results
+        
+    def calculate_hash(self, filepath, algorithm='md5'):
+        # Calculate file hash (MD5/SHA256)
+        
+    def format_filesize(self, size):
+        # Format size: 1024 B -> 1 KB
+        
+    def on_drag_enter(self, event):
+        # Visual feedback saat drag file (opsional)
+        
+    def on_drop(self, event):
+        # Handle file drop (opsional)
+```
+
+### 2. THREADING
+- Gunakan threading untuk scanning agar UI tidak freeze
+- Update UI dari main thread menggunakan root.after()
+
+### 3. ERROR HANDLING
+- Try-catch untuk file operations
+- Validasi input URL
+- Handle file yang tidak bisa dibaca
+- Message box untuk error
+
+### 4. PERFORMANCE
+- Lazy load untuk scrollable results
+- Efficient hash calculation dengan chunk reading
+- Cancel scanning support
+
+---
+
+## FEATURES TAMBAHAN (OPSIONAL)
+
+### 1. HISTORY
+- Simpan riwayat scan dalam JSON file
+- Tampilkan recent scans
+- Quick re-scan dari history
+
+### 2. EXPORT RESULTS
+- Export hasil scan ke PDF/JSON
+- Copy hash ke clipboard
+- Share report
+
+### 3. ADVANCED FEATURES
+- Batch file scanning
+- Scheduled scanning
+- API integration (jika ada VirusTotal API key)
+- Database local untuk virus signatures
+- Real-time protection monitor
+
+### 4. SETTINGS
+- Dark mode toggle
+- Notification settings
+- Auto-scan on file select
+- Custom scan depth
+
+---
+
+## CONTOH DETECTION NAMES
+Untuk realistis, gunakan nama-nama detection yang umum:
+```python
+detection_names = [
+    "Trojan.Generic.KD.12345678",
+    "Malware.AI.1234567890",
+    "PUA.Optional.BundleInstaller",
+    "Adware.Win32.Agent",
+    "Riskware.Tool.HCK",
+    "Suspicious.Cloud.9",
+    "Win32.Malware.Generic",
+    "Trojan.Agent.MSIL",
+    "Gen.Variant.Strictor",
+    "Backdoor.Generic.123456",
+    "Worm.VBS.Autorun",
+    "Ransom.WannaCry.Variant",
+    "Spyware.KeyLogger.AB",
+    "Rootkit.Win32.Generic",
+    "Exploit.CVE-2021-12345"
+]
+```
+
+---
+
+## TESTING CHECKLIST
+
+### UI Testing:
+- [ ] Header tampil dengan benar
+- [ ] Navigation tabs terlihat dan active state work
+- [ ] Upload area responsive
+- [ ] URL input placeholder work
+- [ ] Buttons hover effect work
+- [ ] Scroll results smooth
+
+### Functional Testing:
+- [ ] File selection work
+- [ ] URL validation work
+- [ ] Scan process tidak freeze UI
+- [ ] Hash calculation correct
+- [ ] Results display properly
+- [ ] Multiple scans work
+- [ ] Error handling work
+
+### Edge Cases:
+- [ ] File tidak bisa dibaca
+- [ ] File terlalu besar
+- [ ] Invalid URL format
+- [ ] Scan saat sedang scan
+- [ ] Empty file
+- [ ] Binary vs text files
+
+---
+
+## DELIVERABLES
+
+1. **virustotal_clone.py** - Main application file
+2. **README.md** - Dokumentasi cara pakai
+3. **requirements.txt** - Dependencies (jika ada selain tkinter)
+4. **assets/** (optional) - Icons, images
+
+---
+
+## EXAMPLE USAGE
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Run application
+python virustotal_clone.py
+```
+
+---
+
+## CODE STYLE GUIDELINES
+
+1. Use PEP 8 style guide
+2. Add docstrings untuk semua methods
+3. Comment untuk logika kompleks
+4. Consistent naming convention
+5. Type hints (opsional tapi recommended)
+6. Clean code, no hardcoded values
+7. Use constants untuk colors, sizes, dll
+
+---
+
+## SECURITY NOTES
+
+**PENTING:** Ini adalah aplikasi SIMULASI untuk tujuan edukasi/demo.
+- Tidak menggunakan real antivirus engine
+- Detection adalah random/simulasi
+- Jangan gunakan untuk security decisions real
+- Untuk production, integrate dengan real API (VirusTotal API)
+
+---
+
+## ENHANCEMENT IDEAS
+
+Future improvements bisa include:
+1. Integration dengan VirusTotal API real
+2. Machine learning untuk file analysis
+3. Heuristic analysis
+4. Sandbox execution (advanced)
+5. Network traffic analysis
+6. Registry monitoring
+7. Cloud-based scanning
+8. Multi-language support
+9. Database untuk known malware signatures
+10. Quarantine feature
+
+---
+
+## NOTES UNTUK AI/DEVELOPER
+
+- Prioritaskan UI/UX yang clean dan professional
+- Gunakan threading untuk prevent UI freeze
+- Implement proper error handling
+- Code harus readable dan maintainable
+- Add loading states untuk better UX
+- Use animations untuk smooth transitions (opsional)
+- Responsive design (adaptif dengan window size)
+- Accessibility considerations
+
+---
+
+Dengan prompt ini, AI/developer dapat menghasilkan aplikasi VirusTotal clone yang:
+✅ Professional dan production-ready
+✅ Feature-complete dengan semua functionality
+✅ Clean code architecture
+✅ Good UX dengan loading states dan error handling
+✅ Extensible untuk future enhancements
+✅ Well-documented dan easy to maintain
